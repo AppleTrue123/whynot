@@ -1,0 +1,27 @@
+Daniel Lim
+daniel.lim@example.com | +60 16-222 3344 | Subang Jaya, Selangor | github.com/daniel-lim
+
+PROFILE
+Software Engineering graduate who likes building reliable web back ends.
+
+EDUCATION
+Bachelor of Software Engineering (Hons), Sunway University
+Sep 2021 - Jul 2025, CGPA 3.45
+
+WORK EXPERIENCE
+Software Engineer Intern, Kinabalu Tech Sdn Bhd
+Jun 2024 - Nov 2024
+- Built REST APIs in Java with Spring Boot for an internal leave system
+- Introduced unit testing with JUnit, raising coverage from 40% to 75%
+- Containerised two services with Docker and joined daily Scrum stand-ups
+
+PROJECTS
+Campus Marketplace (Final Year Project)
+- Full-stack app with React, Node.js and PostgreSQL, used by 300 students
+- Set up CI/CD with GitHub Actions
+
+Library Management System
+- Java desktop app applying OOP and Data Structures (hash maps, queues)
+
+TECHNICAL SKILLS
+Java, Python, JavaScript, SQL, PostgreSQL, Spring Boot, React, Git, Docker, Agile

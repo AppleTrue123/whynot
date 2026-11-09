@@ -1,0 +1,6 @@
+# Datasets contain real people's resumes: never commit them.
+data/
+
+__pycache__/
+*.pyc
+.pytest_cache/

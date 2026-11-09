@@ -1,0 +1,17 @@
+Graduate Software Engineer (Java)
+
+What you'll do
+- Build and maintain back-end services for our logistics platform
+- Work in an Agile team with code reviews
+
+Requirements
+- Degree in Computer Science, Software Engineering or related field
+- At least 6 months of software development experience, including internships
+- Strong Java and Spring Boot
+- Experience building REST APIs
+- Good grasp of SQL and Git
+
+Nice to have
+- Docker
+- React or another front-end framework
+- Unit Testing

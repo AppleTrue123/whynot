@@ -1,0 +1,27 @@
+Aina Tan
+aina.tan@example.com | +60 12-345 6789 | Petaling Jaya, Selangor
+
+SUMMARY
+Final-year Computer Science student who enjoys turning messy data into clear dashboards.
+
+EDUCATION
+Bachelor of Science (Hons) in Computer Science, Sunway University
+2022 - 2025, CGPA 3.62
+
+EXPERIENCE
+Data Analyst Intern, Maju Retail Sdn Bhd
+Jan 2024 - Dec 2024
+- Wrote SQL queries to track weekly sales across 40 stores
+- Built Power BI dashboards used by the regional managers
+- Cleaned and merged supplier data in Python with Pandas
+
+PROJECTS
+Student Dropout Prediction (Final Year Project)
+- Trained a logistic regression model with scikit-learn; 0.81 F1 on held-out data
+- Explored the data with Pandas and presented findings using Tableau
+
+Food Delivery Analysis
+- Analysed 50,000 orders in Excel and SQL to find peak delivery hours
+
+SKILLS
+Python, SQL, Excel, Power BI, Tableau, Pandas, Statistics, Machine Learning, Data Visualization, Git

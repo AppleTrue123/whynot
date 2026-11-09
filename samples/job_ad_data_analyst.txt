@@ -1,0 +1,15 @@
+Junior Data Analyst - Kuala Lumpur
+
+About the role
+You will support the commercial team by building reports and finding insights in our sales data.
+
+Requirements:
+- Bachelor's degree in Computer Science, Statistics, Data Science or related field
+- Minimum 1 year of experience in a data role (internships count)
+- Strong SQL and Excel skills
+- Experience with Python
+- Data visualization with Power BI
+
+Nice to have:
+- Tableau
+- Machine Learning basics

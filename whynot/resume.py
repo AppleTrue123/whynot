@@ -127,8 +127,23 @@ def experience_months(text: str, today: date) -> int:
     return total
 
 
+def without_name_line(text: str) -> str:
+    """Drop the candidate's name line so it can never count as a skill or as
+    words. Names like "Arun R" or "Go Jia Hui" would otherwise read as the R
+    and Go languages (found by the name-swap audit)."""
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        s = line.strip()
+        if not s:
+            continue
+        looks_like_name = (len(s.split()) <= 6 and not re.search(r"[\d@|,:;]", s) and not _heading(s))
+        return "\n".join(lines[:i] + lines[i + 1:]) if looks_like_name else text
+    return text
+
+
 def parse_resume(text: str, today: date | None = None) -> ResumeProfile:
     today = today or date.today()
+    content = without_name_line(text)
     sections = split_sections(text)
     edu_text = sections.get("education") or "\n".join(
         l for l in text.splitlines() if education.EDU_CONTEXT.search(l))
@@ -138,11 +153,11 @@ def parse_resume(text: str, today: date | None = None) -> ResumeProfile:
     return ResumeProfile(
         text=text,
         sections=sections,
-        skills=find_skills(text),
+        skills=find_skills(content),
         email=email.group(0) if email else None,
         phone=phone.group(0).strip() if phone else None,
         degree_level=education.highest(education.levels_in(edu_text)),
         degree_fields=education.fields_in(edu_text),
         experience_months=experience_months(sections.get("experience", ""), today),
-        word_count=len(text.split()),
+        word_count=len(content.split()),
     )

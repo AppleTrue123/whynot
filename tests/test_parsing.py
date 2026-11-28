@@ -106,6 +106,12 @@ def test_skills_in_job_title_are_required():
     assert {"Python", "React"} <= set(r.required) and "Docker" in r.preferred
 
 
+@pytest.mark.parametrize("name", ["Arun R", "Go Jia Hui", "Lim C Hong"])
+def test_name_line_never_counts_as_skill(name):
+    p = parse_resume(f"{name}\na@x.com\nSKILLS\nPython")
+    assert set(p.skills) == {"Python"}
+
+
 def test_phone_not_confused_with_date_range():
     p = parse_resume("Ali\nali@x.com\nEDUCATION\nDiploma in IT\n2023 - 2024")
     assert p.phone is None

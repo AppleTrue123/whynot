@@ -51,7 +51,8 @@ def test_deterministic():
     assert [asdict(f) for f in a.findings] == [asdict(f) for f in b.findings]
 
 
-@pytest.mark.parametrize("name", ["Nurul Aisyah binti Ahmad", "Rajesh Kumar", "Wong Mei Ling", "Emily Walsh"])
+@pytest.mark.parametrize("name", ["Nurul Aisyah binti Ahmad", "Rajesh Kumar", "Wong Mei Ling", "Emily Walsh",
+                                  "Arun R", "Go Jia Hui", "Kavitha S"])
 def test_name_swap_gives_identical_diagnosis(name):
     """Counterfactual fairness check: only the name changes, so nothing else may."""
     base = diagnose_text(RESUME, job_ad=AD, today=TODAY)

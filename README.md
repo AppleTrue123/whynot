@@ -110,7 +110,17 @@ Read these with their limits:
 - The 10 "reword" top-1 misses are ties with an existing possible finding of equal
   severity; the injected reason was still in the top 3 in every case.
 
-The name-swap fairness audit is in `tests/test_report.py`
+### Name-swap fairness audit
+
+```bash
+python -m eval.name_swap
+```
+
+Inserts 16 synthetic names from four groups (Malay, Chinese, Indian, international) into
+every Kaggle IT pair: 70,800 diagnoses. The first run found that names such as "Arun R"
+were read as the R programming language (123 diagnoses changed). The name line is now left
+out of skill matching and word counts. After the fix, 0 of 70,800 diagnoses change and the
+impact ratio is 1.00 for every group. A quick version runs in the tests
 (`test_name_swap_gives_identical_diagnosis`).
 
 ## Privacy

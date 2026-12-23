@@ -4,9 +4,13 @@ An explainable tool that gives fresh graduates an educated guess at why their jo
 application was rejected. Upload a resume (PDF/DOCX) and paste the job ad, or pick a
 typical entry-level IT role. You get likely reasons ranked by evidence, each with a fix.
 
-Capstone Project 2, Liau Ze Xi, Sunway University.
+This is the prototype for the Capstone Project 2 report *An Explainable, Applicant-Facing
+Rejection Diagnosis System for Fresh-Graduate IT Job Applications* by Liau Ze Xi, Sunway
+University. The report calls it "the prototype"; WhyNot is its name in the app.
 
 ## Run it
+
+Built and tested with Python 3.13.
 
 ```bash
 pip install -r requirements-dev.txt
@@ -17,9 +21,24 @@ python -m streamlit run app.py
 python -m pytest -q
 ```
 
+There are 58 tests. Four need the Kaggle dataset, so a fresh clone shows 54 passed and
+4 skipped.
+
 ```bash
 python -m eval.seeded_defects
 ```
+
+### Try the demo files
+
+Upload a resume from `demo/` and paste in `demo/job_ad_junior_data_analyst.txt`. The people
+in these resumes are made up.
+
+| File | What to expect | Score |
+|---|---|---|
+| `1_good_resume.pdf` | No resume-side reason | 100 |
+| `2_problem_resume_two_column.pdf` | Multi-column layout ranked first | 62 |
+| `3_same_resume_one_column.pdf` | Missing SQL, and "PowerBI" vs "Power BI" | 92 |
+| `4_header_email_and_table.docx` | Email only in the page header, and a table | 95 |
 
 ## How it works
 
@@ -48,10 +67,17 @@ job ad text ──► jobad.py ──► rubric: required skills (incl. "any one
 | `whynot/jobad.py` | Turns a job ad into a rubric using its section headings and wording ("preferred", "or"). |
 | `whynot/resume.py` | Finds sections, contact details, qualification and dated experience. |
 | `whynot/extract.py` | Reads PDF/DOCX in memory and records layout features that confuse ATS parsers. |
-| `whynot/checks.py` | One function per rejection reason. Confidence and severity decide the ranking. |
+| `whynot/checks.py` | Seven check functions covering 18 possible reasons. Confidence and severity decide the ranking. |
+| `whynot/education.py` | Detects degree level and field of study, for both resumes and job ads. |
 | `whynot/report.py` | Runs everything and computes the transparent rubric match score. |
 | `whynot/roles.py` | Typical job ads used when the applicant has no ad. |
 | `eval/seeded_defects.py` | Seeded-defect evaluation against a keyword-matching baseline. |
+| `eval/kaggle.py` | Loads the Kaggle dataset and rebuilds resume and job ad text from it. |
+| `eval/kaggle_eval.py` | Agreement with `matched_score`, and seeded defects on the Kaggle resumes. |
+| `eval/per_job.py` | Agreement with `matched_score` for each job ad. |
+| `eval/name_swap.py` | Name-swap fairness audit. |
+| `eval/timing.py` | Times a complete diagnosis for a PDF and a DOCX. |
+| `eval/pdfgen.py` | Makes the one- and two-column test PDFs. |
 
 ### Rubric match score
 
@@ -64,6 +90,8 @@ job ad text ──► jobad.py ──► rubric: required skills (incl. "any one
 | Evidence (projects, experience) | 10 |
 
 ## Evaluation
+
+Saved outputs are in `results/`.
 
 `eval/seeded_defects.py` takes resumes that match their ad well, injects one known defect
 (remove a required skill, reword a skill, drop the projects section, shorten experience,
@@ -80,7 +108,9 @@ alongside the rules, so their scores aren't evidence of accuracy.
 python -m eval.kaggle_eval
 ```
 
-Put the Kaggle `resume_data.csv` in `data/` (git-ignored). It has 344 structured resumes, each
+Download `resume_data.csv` from the
+[Resume Dataset](https://www.kaggle.com/datasets/saugataroyarghya/resume-dataset) by Saugata
+Roy Arghya (2024, CC BY-NC 4.0) and put it in `data/`, which is git-ignored. It has 344 structured resumes, each
 paired with the same 28 job ads, plus a `matched_score` per pair. The 13 IT jobs give 4,425
 pairs. `eval/kaggle.py` documents how rows become resume and ad text: a placeholder contact
 line is added, and the resume `responsibilities` column is dropped because it copies the
@@ -110,6 +140,9 @@ Read these with their limits:
 - The 10 "reword" top-1 misses are ties with an existing possible finding of equal
   severity; the injected reason was still in the top 3 in every case.
 
+`python -m eval.per_job` breaks the agreement down by job ad. WhyNot agrees more than the
+keyword checker on 10 of the 13.
+
 ### Name-swap fairness audit
 
 ```bash
@@ -117,16 +150,42 @@ python -m eval.name_swap
 ```
 
 Inserts 16 synthetic names from four groups (Malay, Chinese, Indian, international) into
-every Kaggle IT pair: 70,800 diagnoses. The first run found that names such as "Arun R"
+every Kaggle IT pair: 70,800 diagnoses (about 15 minutes on a laptop). The first run found that names such as "Arun R"
 were read as the R programming language (123 diagnoses changed). The name line is now left
 out of skill matching and word counts. After the fix, 0 of 70,800 diagnoses change and the
 impact ratio is 1.00 for every group. A quick version runs in the tests
 (`test_name_swap_gives_identical_diagnosis`).
 
+### Speed
+
+```bash
+python -m eval.timing
+```
+
+The median time for a complete diagnosis over 30 runs was 40 ms for a PDF and 19 ms for a
+DOCX, on a laptop with an Intel Core i7-13650HX. Times vary by machine.
+
+### User feedback
+
+Two IT participants, a final-year student and a fresh graduate, tried the tool with their own
+resumes and filled in an anonymous form.
+
+| Statement (1 = low, 5 = high) | Mean |
+|---|---|
+| Easy to use | 5.0 |
+| Reasons easy to understand | 5.0 |
+| Correctly showed why the application might be rejected | 4.5 |
+| Suggested fixes were useful | 4.5 |
+| Trust in the tool with their resume | 3.0 |
+
+Both know the author and there are only two of them, so these are early impressions, not
+evidence that generalises.
+
 ## Privacy
 
 Uploaded files are processed in memory and never written to disk. Uploads are limited to
-5 MB and 10 pages. Streamlit usage statistics are switched off in `.streamlit/config.toml`.
+5 MB and 10 pages. A DOCX has no fixed pages, so its length is estimated at 500 words a page.
+Streamlit usage statistics are switched off in `.streamlit/config.toml`.
 
 ## Known limits
 
@@ -135,3 +194,8 @@ Uploaded files are processed in memory and never written to disk. Uploads are li
   which is also how most keyword filters behave.
 - Experience only counts date ranges under an experience/internship heading.
 - Soft skills ("good communication") aren't checked; they can't be verified from text.
+
+## License
+
+The code is under the [MIT License](LICENSE). The Kaggle dataset isn't included and has its
+own license (CC BY-NC 4.0).

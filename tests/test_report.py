@@ -96,6 +96,9 @@ def test_docx_header_contact_and_table():
     rep = diagnose_file(data, "cv.docx", job_ad=AD, today=TODAY)
     assert {"contact_in_header", "layout_tables"} <= set(keys(rep))
     assert "missing_email" not in keys(rep)
+    # The 10-page limit applies to DOCX too, using the estimated page count.
+    with pytest.raises(ExtractionError, match="over 10 pages"):
+        extract(_docx(["word " * 6000]), "cv.docx")
 
 
 @pytest.mark.parametrize("data, name, message", [

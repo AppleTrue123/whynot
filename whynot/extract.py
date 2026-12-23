@@ -135,4 +135,6 @@ def _extract_docx(data: bytes) -> tuple[str, LayoutSignals]:
 
     sig.char_count = len(text)
     sig.pages = max(1, round(len(text.split()) / 500))  # DOCX has no fixed pages; estimate
+    if sig.pages > MAX_PAGES:
+        raise ExtractionError(f"This DOCX is about {sig.pages} pages long; resumes over {MAX_PAGES} pages aren't supported.")
     return text, sig

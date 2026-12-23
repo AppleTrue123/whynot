@@ -1,6 +1,7 @@
 """Load the Kaggle resume-job matching dataset (data/resume_data.csv).
 
-The file holds 344 structured resumes, each paired with the same 28 job ads,
+The file holds 344 structured resumes, 339 of them paired with all 28 job ads
+and five with only some (9,544 pairs; 4,425 pairs and 342 resumes for IT jobs),
 and a `matched_score` (0-1) per pair whose method isn't documented.
 
 How rows are turned into text:

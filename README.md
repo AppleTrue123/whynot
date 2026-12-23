@@ -38,12 +38,13 @@ in these resumes are made up.
 | `1_good_resume.pdf` | No resume-side reason | 100 |
 | `2_problem_resume_two_column.pdf` | Multi-column layout ranked first | 62 |
 | `3_same_resume_one_column.pdf` | Missing SQL, and "PowerBI" vs "Power BI" | 92 |
-| `4_header_email_and_table.docx` | Email only in the page header, and a table | 95 |
+| `4_header_email_and_table.docx` | Email only in the page header, a table, and a missing preferred skill (Machine Learning) | 95 |
 
 ## How it works
 
 Every reason is a readable rule, not a black-box model (explainable by construction).
-Identical input always gives identical output.
+Identical input on the same day always gives identical output ("Present" in a date range
+means the day you run it).
 
 ```
 resume file ──► extract.py ──► text + layout signals (columns, tables, text boxes, header-only contact)
@@ -110,9 +111,9 @@ python -m eval.kaggle_eval
 
 Download `resume_data.csv` from the
 [Resume Dataset](https://www.kaggle.com/datasets/saugataroyarghya/resume-dataset) by Saugata
-Roy Arghya (2024, CC BY-NC 4.0) and put it in `data/`, which is git-ignored. It has 344 structured resumes, each
-paired with the same 28 job ads, plus a `matched_score` per pair. The 13 IT jobs give 4,425
-pairs. `eval/kaggle.py` documents how rows become resume and ad text: a placeholder contact
+Roy Arghya (2024, CC BY-NC 4.0) and put it in `data/`, which is git-ignored. It has 344 structured resumes,
+339 of them paired with all 28 job ads and five with only some, plus a `matched_score` per
+pair. The 13 IT jobs give 4,425 pairs from 342 of the resumes. `eval/kaggle.py` documents how rows become resume and ad text: a placeholder contact
 line is added, and the resume `responsibilities` column is dropped because it copies the
 job's in every row. Age requirements are also left out.
 
@@ -135,7 +136,7 @@ Read these with their limits:
   is used one ad at a time, so within-job is the fair comparison.
 - Seeded-defect bases are pairs WhyNot already considers clean, so that test measures whether
   it finds an injected problem, not whether its "clean" verdicts are right.
-- Base pairs cover only 8 of the 13 jobs; the other 5 rarely produce a clean, well-matched
+- Base pairs cover only 8 of the 13 jobs; the other 5 produced no clean, well-matched
   pair. The resumes skew experienced, and the ads come from one job market.
 - The 10 "reword" top-1 misses are ties with an existing possible finding of equal
   severity; the injected reason was still in the top 3 in every case.
@@ -151,7 +152,8 @@ python -m eval.name_swap
 
 Inserts 16 synthetic names from four groups (Malay, Chinese, Indian, international) into
 every Kaggle IT pair: 70,800 diagnoses (about 15 minutes on a laptop). The first run found that names such as "Arun R"
-were read as the R programming language (123 diagnoses changed). The name line is now left
+were read as the R programming language (the score and likely reasons changed in 267
+diagnoses, all for AI Engineer, the only IT ad that lists R). The name line is now left
 out of skill matching and word counts. After the fix, 0 of 70,800 diagnoses change and the
 impact ratio is 1.00 for every group. A quick version runs in the tests
 (`test_name_swap_gives_identical_diagnosis`).
